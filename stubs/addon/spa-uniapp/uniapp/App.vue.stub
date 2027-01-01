@@ -1,0 +1,14 @@
+<script>
+/** {{ addon_title }} —— 小程序端根组件。 */
+export default {
+  onLaunch() {
+    // ⚠️ 启动时的初始化写这里（登录态恢复、全局配置拉取等）。
+  },
+}
+</script>
+
+<style>
+page {
+  background-color: #f8fafc;
+}
+</style>

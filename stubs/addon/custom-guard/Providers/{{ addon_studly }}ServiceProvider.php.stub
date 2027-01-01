@@ -1,0 +1,40 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Providers;
+
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_area_studly }}User;
+use Illuminate\Support\ServiceProvider;
+
+/**
+ * {{ addon_title }} —— 插件服务提供者。
+ * 场景：插件自带一个**独立身份域** —— 自己的账号表、自己的 guard、自己的登录态，与后台（admin）、前台（web）、接口（api）三套身份互不干扰。
+ */
+class {{ addon_studly }}ServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        // ⚠️ **端开关在这里固化** —— 端是插件自己声明的，框架不写死任何插件的端名；**开关不入库**（config.php 会被播种进 sys_addon_config）→ 走 env。
+        // ⚠️ **已被固化过就别覆盖** —— config:cache 生成时值已写进缓存，运行期 Laravel 不加载 .env，无条件写会把「关」覆盖回「开」→ 开关静默失效。
+        if (! config()->has('entry.areas.{{ addon_area }}')) {
+            config(['entry.areas.{{ addon_area }}' => (bool) env('{{ addon_env_prefix }}', true)]);
+        }
+
+        // ⚠️ **自建 guard 必须逐键写，不能整体替换 `auth.guards`**（整体替换会把框架已注册的 api guard 冲掉）。
+        // ⚠️ **必须写在 register()** —— guard 要在 Auth 首次解析之前就位，等到 boot() 会抛 "Auth guard [...] is not defined"。
+        config([
+            'auth.providers.{{ addon_snake }}_{{ addon_area }}_accounts' => [
+                'driver' => 'eloquent',
+                'model' => {{ addon_area_studly }}User::class,
+            ],
+            'auth.guards.{{ addon_guard }}' => [
+                'driver' => 'session',
+                'provider' => '{{ addon_snake }}_{{ addon_area }}_accounts',
+            ],
+        ]);
+    }
+
+    public function boot(): void
+    {
+        //
+    }
+}

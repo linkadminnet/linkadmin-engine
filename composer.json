@@ -1,0 +1,42 @@
+{
+    "name": "linkadmin/linkadmin-engine",
+    "type": "library",
+    "description": "LinkAdmin 插件引擎 —— 插件发现 / 4 件套装载 / 生命周期（装·升·卸·启停）/ 插件市场客户端。框架的硬依赖，必须与 LinkAdmin 框架配套使用。",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/linkadminnet/linkadmin-engine",
+    "support": {
+        "issues": "https://github.com/linkadminnet/linkadmin-engine/issues",
+        "source": "https://github.com/linkadminnet/linkadmin-engine"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/linkadminnet/linkadmin-engine.git"
+    },
+    "authors": [
+        {
+            "name": "LinkAdmin Maintainers",
+            "homepage": "https://github.com/linkadminnet/linkadmin-engine"
+        }
+    ],
+    "keywords": [
+        "laravel",
+        "addon",
+        "plugin",
+        "engine",
+        "marketplace",
+        "rbac",
+        "linkadmin"
+    ],
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "LinkAdmin\\AddonEngine\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

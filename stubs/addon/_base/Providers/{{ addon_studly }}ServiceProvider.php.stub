@@ -1,0 +1,27 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+/**
+ * {{ addon_title }} —— 插件服务提供者。
+ * ⚠️ 引擎会自动装载配置 / 视图 / 迁移 / 路由四件套，这里只放插件自己要额外做的事。
+ */
+class {{ addon_studly }}ServiceProvider extends ServiceProvider
+{
+    /**
+     * 注册阶段 —— 绑定契约实现、注册 guard 等。
+     * ⚠️ 自建 guard 必须写在这里（挪到 `boot()` 会抛 "Auth guard [...] is not defined"）。
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /** 启动阶段 —— 挂事件监听、注册命令、发布资源等。 */
+    public function boot(): void
+    {
+        //
+    }
+}

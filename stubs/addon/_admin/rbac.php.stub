@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 规则（菜单 + 权限合一）。
+ * ⚠️ **规则名必须逐字等于路由名**（对不上就是一条永远点不动的死规则）· 叶子动作规则必须真有同名路由，否则是**孤儿规则**。
+ */
+
+return [
+    'admin' => [
+        [
+            'name' => 'admin.addon.{{ addon }}',
+            'title' => '{{ addon_title }}',
+            'is_menu' => true,
+            'menu_icon' => 'ti ti-folder',
+            'title_i18n' => [
+                'zh_CN' => '{{ addon_title }}',
+                'en' => '{{ addon_title }}',
+            ],
+            'children' => [
+                [
+                    'name' => 'admin.addon.{{ addon }}.{{ addon }}',
+                    'title' => '{{ addon_title }}',
+                    'is_menu' => true,
+                    'menu_icon' => 'ti ti-list',
+                    'menu_route' => 'admin.addon.{{ addon }}.{{ addon }}.index',
+                    'title_i18n' => [
+                        'zh_CN' => '{{ addon_title }}',
+                        'en' => '{{ addon_title }}',
+                    ],
+                    'children' => [
+                        ['name' => 'admin.addon.{{ addon }}.{{ addon }}.index', 'title' => '查看'],
+                        ['name' => 'admin.addon.{{ addon }}.{{ addon }}.create', 'title' => '新增'],
+                        ['name' => 'admin.addon.{{ addon }}.{{ addon }}.update', 'title' => '编辑'],
+                        ['name' => 'admin.addon.{{ addon }}.{{ addon }}.delete', 'title' => '删除'],
+                    ],
+                ],
+            ],
+        ],
+    ],
+];

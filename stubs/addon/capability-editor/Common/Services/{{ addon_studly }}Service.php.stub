@@ -1,0 +1,23 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Services;
+
+/**
+ * {{ addon_title }} —— 编辑器能力实现。
+ * 场景：编辑器能力 —— 第三方资源由 addon.json 的 `assets` 段声明，本类负责把编辑器实例化出来。
+ */
+class {{ addon_studly }}Service
+{
+    /**
+     * 编辑器的初始化参数（前端按这份参数建实例）。
+     *
+     * @return array<string, mixed>
+     */
+    public function options(): array
+    {
+        return [
+            'locale' => app()->getLocale(),
+            'langFiles' => (array) addon_config('{{ addon }}', 'lang_files'),
+        ];
+    }
+}

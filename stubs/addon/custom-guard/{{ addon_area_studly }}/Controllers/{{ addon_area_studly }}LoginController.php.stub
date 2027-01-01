@@ -1,0 +1,52 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\{{ addon_area_studly }}\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+
+/**
+ * {{ addon_title }} —— 「{{ addon_area }}」端的登录。
+ * 场景：独立身份域有自己的登录页与登录态 —— 与后台的登录互不影响（退出这端不影响后台）。
+ */
+class {{ addon_area_studly }}LoginController extends Controller
+{
+    /** 登录页。 */
+    public function show()
+    {
+        return view('addons-{{ addon }}::{{ addon_area }}.login', [
+            'title' => '{{ addon_title }}',
+            'site' => config('app.name'),
+        ]);
+    }
+
+    /** 登录 —— 校验账号密码，成功后重建会话。 */
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'username' => 'required|string',
+            'password' => 'required|string',
+        ]);
+
+        if (! Auth::guard('{{ addon_guard }}')->attempt($credentials)) {
+            return back()->withErrors(['username' => '账号或密码不正确'])->onlyInput('username');
+        }
+
+        // ⚠️ 登录后重建会话 —— 防会话固定攻击。
+        $request->session()->regenerate();
+
+        return redirect()->intended(route('{{ addon_area }}.addon.{{ addon }}.dashboard'));
+    }
+
+    /** 退出登录。 */
+    public function logout(Request $request)
+    {
+        Auth::guard('{{ addon_guard }}')->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('{{ addon_area }}.addon.{{ addon }}.login');
+    }
+}

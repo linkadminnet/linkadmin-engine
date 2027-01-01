@@ -1,0 +1,8 @@
+/*!
+ * {{ addon_title }} —— 前台页面 JS（publish: php artisan addon:link {{ addon }}）。
+ * ⚠️ web 端按 URL 自动推导模块 → 视图里**不用**写 @webModule。
+ */
+
+export default {
+    index() {},
+};

@@ -1,0 +1,12 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 插件入口脚本。
+ * ⚠️ **引擎在 boot 末尾 `require_once` 本文件**（addon.json 里显式写 `"entry": "plugin.php"` 才会被载入）· 场景：短信通道 —— 把通道注册进框架的短信管理器。
+ */
+
+use Addons\{{ addon_studly }}\Common\Services\{{ addon_studly }}Provider;
+use App\Common\Services\Sms\SmsManager;
+
+// ⚠️ 配置走 `addon_configs()`（真源 `sys_addon_config`，按 config.php 的字段类型 cast）—— 别直接读原始 DB 值，json 字段会拿到 JSON 文本而不是数组。
+app(SmsManager::class)->register(new {{ addon_studly }}Provider(addon_configs('{{ addon }}')));

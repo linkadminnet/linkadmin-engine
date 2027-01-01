@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 插件入口脚本。
+ * ⚠️ **引擎在 boot 末尾 `require_once` 本文件**（addon.json 里显式写 `"entry": "plugin.php"` 才会被载入）· 场景：存储盘能力 —— 把磁盘实现注册进框架的扩展点，让附件上传 / 下载走这一套存储。
+ */
+
+use Addons\{{ addon_studly }}\Common\Services\{{ addon_studly }}Layout;
+use App\Common\Contracts\CloudStorageLayout;
+use LinkAdmin\AddonEngine\Service\AddonService;
+
+// ⚠️ **框架的鉴权下载端点只认契约**，不反向依赖插件类 —— 实现类通过 `provide()` 挂上去；公网基址规则在 addon.json 的 `storage_disk` 段里声明（base_keys / template），框架只搬运不解释。
+app(AddonService::class)->provide(
+    CloudStorageLayout::class,
+    {{ addon_studly }}Layout::class,
+    describe: '{{ addon_title }} 存储布局',
+    source: '{{ addon }}',
+);

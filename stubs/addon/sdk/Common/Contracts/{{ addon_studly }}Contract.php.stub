@@ -1,0 +1,21 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Contracts;
+
+/**
+ * {{ addon_title }} —— 对外能力契约。
+ * 场景：本插件只提供能力、不直接面对终端用户 —— 别的插件通过**这个接口**调用它；⚠️ 调用方依赖的是接口，不是实现类。
+ */
+interface {{ addon_studly }}Contract
+{
+    /** 能力是否可用（凭据 / 配置是否齐备）。 */
+    public function available(): bool;
+
+    /**
+     * 执行业务动作。
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function handle(array $payload): array;
+}

@@ -1,0 +1,17 @@
+{{--
+    {{ addon_title }} —— 「{{ addon_area }}」端首页。
+--}}
+
+@extends('web::layouts.app', [
+    'title' => '{{ addon_title }}',
+    'pageTitle' => '{{ addon_title }}',
+    'site' => config('app.name'),
+    'active' => '{{ addon_area }}',
+])
+
+@section('content')
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-3xl font-bold text-slate-900 mb-6">{{ addon_title }}</h1>
+        <p class="text-muted">已登录，当前身份域：{{ addon_area }}</p>
+    </div>
+@endsection

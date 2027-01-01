@@ -1,0 +1,10 @@
+{
+    "title": "带 Vue3 前端工程的插件",
+    "summary": "后台 + 前台 + 对外接口，另带 vite + vue3 子工程",
+    "extends": [
+        "_base",
+        "_admin",
+        "_web",
+        "_api"
+    ]
+}

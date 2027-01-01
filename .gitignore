@@ -1,0 +1,23 @@
+/vendor/
+composer.lock
+
+/.phpunit.cache/
+/.phpunit.result.cache
+/pest.php
+
+/.idea/
+/.vscode/
+/.zed/
+
+.DS_Store
+Thumbs.db
+
+# >>> open-merge 排除清单 >>>
+# 开源分支不含以下开发过程产物（内部规范 / AI 会话脚手架）——
+# 删掉后别在本仓重建同名文件。
+CLAUDE.md
+.claude/
+# <<< open-merge 排除清单 <<<
+
+# ⚠️ 根目录下 `_` 前缀 = 本地临时物（一次排查就会复制出几百个文件，被 git add -A 卷进去就污染提交历史）
+/_*/

@@ -1,0 +1,7 @@
+# {{ addon_title }} · 小程序端
+
+uni-app 子工程（小程序 + H5）。
+
+- ⚠️ **`uniapp/` 不参与 `addon.json` 的 `frontend` 段** —— 框架的前端构建只认 `frontend/`。
+  这个子工程自己构建：`npm run build:mp-weixin` / `npm run build:h5`。
+- ⚠️ **打包时会被压成 `uniapp.zip` 塞进插件包内** —— 源目录不会被改动。

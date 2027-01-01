@@ -1,0 +1,35 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Middleware;
+
+use App\Common\Support\Rbac\PermissionMiddleware;
+
+/**
+ * 「{{ addon_area }}」端的访问闸 —— 独立身份域的登录闸 + 授权闸。
+ * ⚠️ **guard 与端是两件事**（`guard()` 决定登录态从哪取，`end()` 决定按哪个端的规则判）· **授权闸走框架的 RbacEngine**（规则名首段 = `{{ addon_area }}` → 与后台 `admin.*` 天然隔离）。
+ */
+class {{ addon_area_studly }}Auth extends PermissionMiddleware
+{
+    /** 本闸守护的 guard（决定登录态从哪取）。 */
+    protected function guard(): string
+    {
+        return '{{ addon_guard }}';
+    }
+
+    /** 鉴权按哪个端的规则判。 */
+    protected function end(): string
+    {
+        return '{{ addon_area }}';
+    }
+
+    /** 未登录时跳本端的登录页。 */
+    protected function loginRoute(): ?string
+    {
+        return '{{ addon_area }}.addon.{{ addon }}.login';
+    }
+
+    protected function missingUserMessage(): string
+    {
+        return '{{ addon_title }} account not authenticated';
+    }
+}

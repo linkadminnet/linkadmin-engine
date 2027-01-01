@@ -1,0 +1,19 @@
+{
+    "name": "{{ addon }}",
+    "title": "{{ addon_title }}",
+    "version": "{{ addon_version }}",
+    "platform": {
+        "system": ">=1.0.0",
+        "php": ">=8.4",
+        "laravel": "^13.0"
+    },
+    "author": "{{ addon_author }}",
+    "description": "{{ addon_description }}",
+    "requires": {},
+    "providers": [
+        "Addons\\{{ addon_studly }}\\Providers\\{{ addon_studly }}ServiceProvider"
+    ],
+    "styles": {
+        "admin": "resources/css/admin.css"
+    }
+}

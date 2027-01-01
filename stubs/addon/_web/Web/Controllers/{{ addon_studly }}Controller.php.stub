@@ -1,0 +1,31 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Web\Controllers;
+
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_studly }};
+use App\Web\Support\WebController;
+use Illuminate\Http\Request;
+
+/**
+ * {{ addon_title }} —— 前台页面。
+ * 场景：终端用户能看到的页面 —— 内容展示 / 列表 / 详情，读的是后台同一份数据。
+ */
+class {{ addon_studly }}Controller extends WebController
+{
+    /** 列表页。 */
+    public function index(Request $request)
+    {
+        $items = {{ addon_studly }}::query()
+            ->orderByDesc('id')
+            ->limit(20)
+            ->get();
+
+        return $this->view->make('addons-{{ addon }}::web.{{ addon }}.index', [
+            'title' => '{{ addon_title }}',
+            'pageTitle' => '{{ addon_title }}',
+            'site' => config('app.name'),
+            'active' => '{{ addon }}',
+            'items' => $items,
+        ]);
+    }
+}

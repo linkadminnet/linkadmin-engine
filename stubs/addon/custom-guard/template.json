@@ -1,0 +1,7 @@
+{
+    "title": "自建身份域插件",
+    "summary": "自带账号表、guard 与登录态的独立端",
+    "extends": [
+        "_base"
+    ]
+}

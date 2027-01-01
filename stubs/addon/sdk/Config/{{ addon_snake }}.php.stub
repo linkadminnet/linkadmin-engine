@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 运行时配置。
+ * ⚠️ **这份文件不是配置的真源**（真源是 `sys_addon_config`，由 `config.php` 播种而来），这里只是「结构兜底」；读取用 `addon_config('{{ addon }}', '字段名')`，不要直接读这里的数组。
+ */
+
+return [
+    'enabled' => env('{{ addon_env }}_ENABLED', false),
+];

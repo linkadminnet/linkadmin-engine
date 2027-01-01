@@ -1,0 +1,27 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Database\Seeders;
+
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_area_studly }}User;
+use Illuminate\Database\Seeder;
+use LinkAdmin\AddonEngine\Engine\DemoSeeder;
+
+/**
+ * {{ addon_title }} —— 演示数据（初始账号）。
+ * ⚠️ **演示种子默认不灌**（只有装插件时带 `--with-demo-data` 才导入；没有账号就登录不了这一端）· **演示口令** —— 导入后请立刻改密码或删掉这个账号，别带到正式环境。
+ */
+class {{ addon_studly }}Seeder extends Seeder implements DemoSeeder
+{
+    public function run(): void
+    {
+        {{ addon_area_studly }}User::query()->firstOrCreate(
+            ['username' => 'demo'],
+            [
+                // ⚠️ 模型的 `hashed` cast 会自动哈希 —— 这里写明文即可
+                'password' => 'demo1234',
+                'nickname' => '演示账号',
+                'status' => 1,
+            ]
+        );
+    }
+}

@@ -1,0 +1,52 @@
+# {{ addon_title }}
+
+自带**独立身份域**的插件 —— 有自己的账号表、自己的 guard、自己的登录态，与后台 / 前台 / 接口三套身份互不干扰。
+
+## 目录
+
+```
+{{ addon }}/
+├── {{ addon_area_studly }}/          # 本端的控制器与路由（端 = {{ addon_area }}）
+├── Common/Middleware/               # 本端的访问闸
+├── Common/Models/                   # 本端的账号模型
+├── database/migrations/             # 本端的账号表
+└── resources/views/{{ addon_area }}/ # 本端的页面
+```
+
+## 这一端的三个要点
+
+**① guard 必须逐键写，且写在 `register()`**
+
+`Providers/` 里逐键写 `auth.providers.*` / `auth.guards.*`，**不要整体替换 `auth.guards`** ——
+整体替换会把框架已注册的 `api` guard 冲掉。必须写在 `register()` 而不是 `boot()` ——
+guard 要在 `Auth` 首次解析之前就位，否则 `Auth::guard('{{ addon_guard }}')` 抛 "not defined"。
+
+**② 端开关走 env，不入库**
+
+`addon.json` 的 `areas.{{ addon_area }}.enabled_env` 声明 env 名（`{{ addon_env_prefix }}`），
+插件在 `register()` 里把它固化进 `config('entry.areas.{{ addon_area }}')`。
+开关**不入库** —— `config.php` 会被播种进 `sys_addon_config`，走 env 才不会被数据库值覆盖。
+
+**③ 授权单元还没建**
+
+本骨架只生成了**账号表**。要做「按角色授权」，还需要自己建三张表：
+规则表（每行一条规则名，**规则名逐字等于路由名**）、分组表、分组-规则中间表，
+并写一份 `rbac.php` 声明规则树，然后跑 `php artisan addon:rbac-sync` 让规则进表。
+
+⚠️ 在规则进表之前，访问闸的授权闸是**放行**的（框架口径：规则没配 ⇒ 这条要求不生效）——
+即「登录即可访问」。这是安全的默认（不是「谁都能进」），但要按角色授权就得把规则表建起来。
+
+## 演示账号
+
+本插件带一条**演示种子**（`database/seeders/`）—— 装插件时加 `--with-demo-data` 才会导入：
+
+| 账号 | 口令 |
+|---|---|
+| `demo` | `demo1234` |
+
+⚠️ **演示口令** —— 导入后请立刻改密码或删掉这个账号，别带到正式环境。
+没有账号就登录不了这一端，所以这个种子是「这一端能试用」的前提。
+
+## 路由与规则名
+
+本端路由名前缀 = `{{ addon_area }}.addon.{{ addon }}.` —— **路由名 = 规则名**，两边必须逐字一致。

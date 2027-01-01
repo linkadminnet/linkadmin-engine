@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 前台路由。
+ * ⚠️ 引擎已经包好外层 group（middleware = web，prefix = addon/{{ addon }}，name = web.addon.{{ addon }}.）→ 这里只写路径与 action，不要再包 group。
+ */
+
+use Addons\{{ addon_studly }}\Web\Controllers\{{ addon_studly }}Controller;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [{{ addon_studly }}Controller::class, 'index'])->name('index');

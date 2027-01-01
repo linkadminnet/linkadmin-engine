@@ -1,0 +1,7 @@
+/*
+ * {{ addon_title }} —— 后台样式。
+ * ⚠️ 只写插件自己的样式；框架的通用类（la-btn / la-panel / la-table …）不要重复定义。
+ */
+
+.{{ addon }}-panel {
+}

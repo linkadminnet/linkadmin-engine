@@ -1,0 +1,38 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Models;
+
+use App\Common\Traits\SerializesDateTimes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+/**
+ * 「{{ addon_area }}」端的账号 —— 这一端有**自己的账号体系**，与后台账号、前台账号完全独立。
+ * ⚠️ 账号表由本插件自己管，不要复用框架的 sys_admin / sys_user（那是两套身份域）。
+ */
+class {{ addon_area_studly }}User extends Authenticatable
+{
+    use SerializesDateTimes;
+
+    protected $table = '{{ addon_snake }}_{{ addon_area }}_users';
+
+    protected $fillable = [
+        'username', 'password', 'nickname', 'status',
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
+
+    protected $casts = [
+        // ⚠️ `hashed` cast —— 写入时自动哈希，读取时自动转明文占位符
+        'password' => 'hashed',
+        'status' => 'integer',
+        'last_login_at' => 'datetime',
+    ];
+
+    /** 状态枚举。 */
+    public static function statusList(): array
+    {
+        return [0 => '禁用', 1 => '启用'];
+    }
+}

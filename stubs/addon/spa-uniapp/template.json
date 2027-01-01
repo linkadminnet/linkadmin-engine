@@ -1,0 +1,10 @@
+{
+    "title": "带小程序前端的插件",
+    "summary": "后台 + 前台 + 对外接口，另带 uni-app 子工程",
+    "extends": [
+        "_base",
+        "_admin",
+        "_web",
+        "_api"
+    ]
+}

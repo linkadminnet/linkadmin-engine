@@ -1,0 +1,43 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Models;
+
+use App\Common\Models\BaseModel;
+use App\Common\Traits\Auditable;
+use App\Common\Traits\SerializesDateTimes;
+
+/**
+ * {{ addon_title }} —— 数据模型。
+ * ⚠️ 表单保存走 `Model::create()` / `fill()->save()`，所以**表单里能写的字段必须进 `$fillable`**，漏一个字段提交后会被静默丢掉。
+ */
+class {{ addon_studly }} extends BaseModel
+{
+    use Auditable;
+    use SerializesDateTimes;
+
+    protected $table = '{{ addon_table }}';
+
+    protected $fillable = [
+        'title', 'status', 'sort',
+    ];
+
+    protected $casts = [
+        'sort' => 'integer',
+    ];
+
+    /** 字段中文 label（后台表单与列表共用）。 */
+    public static function labels(): array
+    {
+        return [
+            'title' => '标题',
+            'status' => '状态',
+            'sort' => '排序',
+        ];
+    }
+
+    /** 状态枚举。 */
+    public static function statusList(): array
+    {
+        return ['draft' => '草稿', 'published' => '已发布'];
+    }
+}

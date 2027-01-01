@@ -1,0 +1,9 @@
+{
+    "title": "后台 + 对外接口插件",
+    "summary": "后台管理数据，同时给外部程序提供 JSON 接口",
+    "extends": [
+        "_base",
+        "_admin",
+        "_api"
+    ]
+}

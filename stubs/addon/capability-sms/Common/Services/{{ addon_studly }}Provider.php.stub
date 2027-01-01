@@ -1,0 +1,48 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Services;
+
+use App\Common\Contracts\SmsProviderInterface;
+
+/**
+ * {{ addon_title }} —— 短信通道实现。
+ * 场景：短信通道 —— 把消息交给厂商接口，再把结果归一成框架要的形状。
+ */
+class {{ addon_studly }}Provider implements SmsProviderInterface
+{
+    /**
+     * @param  array<string, mixed>  $config  插件配置（由 `addon_configs()` 取出，字段已按 config.php 的类型 cast）
+     */
+    public function __construct(protected array $config = []) {}
+
+    /** 通道标识 —— 框架按它记住「当前启用的是哪条通道」。 */
+    public function name(): string
+    {
+        return '{{ addon }}';
+    }
+
+    /**
+     * 发送短信。
+     *
+     * @param  string  $phone  手机号
+     * @param  string  $template  模板标识（对应 config.php 里声明的模板名）
+     * @param  array<string, mixed>  $vars  模板变量
+     * @return array<string, mixed>
+     */
+    public function send(string $phone, string $template, array $vars = []): array
+    {
+        if (! $this->isConfigured()) {
+            return ['ok' => false, 'message' => '短信通道未配置完整'];
+        }
+
+        // ⚠️ 这里接真实的厂商 SDK —— 三方包写进本插件的 composer.json（装插件时引擎会自动 composer require）。
+        return ['ok' => true, 'message' => '已发送（示例实现，未接真实通道）'];
+    }
+
+    /** 凭据是否齐备。 */
+    public function isConfigured(): bool
+    {
+        return (string) ($this->config['access_key_id'] ?? '') !== ''
+            && (string) ($this->config['access_key_secret'] ?? '') !== '';
+    }
+}

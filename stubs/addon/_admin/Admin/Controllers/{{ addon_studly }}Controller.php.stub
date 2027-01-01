@@ -1,0 +1,45 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Admin\Controllers;
+
+use Addons\{{ addon_studly }}\Admin\Forms\{{ addon_studly }}Form;
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_studly }};
+use App\Admin\Support\Crud\CrudController;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Http\FormRequest;
+
+/**
+ * {{ addon_title }} —— 后台管理。
+ * 场景：管理界面只出现在后台 —— 列表 / 新增 / 编辑 / 删除，数据落在插件自己的表里。
+ */
+class {{ addon_studly }}Controller extends CrudController
+{
+    /** @var class-string<Model> */
+    protected string $modelClass = {{ addon_studly }}::class;
+
+    /** @var class-string<FormRequest> */
+    protected string $requestClass = {{ addon_studly }}Form::class;
+
+    protected int $perPage = 15;
+
+    /**
+     * 列表查询 —— 按请求参数过滤后返回。
+     *
+     * @param  array<string, mixed>  $data
+     */
+    protected function indexQuery(array $data): Builder
+    {
+        $q = {{ addon_studly }}::query();
+
+        if (! empty($data['search'])) {
+            $q->where('title', 'like', '%'.$data['search'].'%');
+        }
+
+        if (! empty($data['status'])) {
+            $q->where('status', $data['status']);
+        }
+
+        return $q->orderByDesc('id');
+    }
+}

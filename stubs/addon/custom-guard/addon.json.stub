@@ -1,0 +1,31 @@
+{
+    "name": "{{ addon }}",
+    "title": "{{ addon_title }}",
+    "version": "{{ addon_version }}",
+    "platform": {
+        "system": ">=1.0.0",
+        "php": ">=8.4",
+        "laravel": "^13.0"
+    },
+    "author": "{{ addon_author }}",
+    "description": "{{ addon_description }}",
+    "requires": {},
+    "providers": [
+        "Addons\\{{ addon_studly }}\\Providers\\{{ addon_studly }}ServiceProvider"
+    ],
+    "areas": {
+        "{{ addon_area }}": {
+            "title": "{{ addon_title }}",
+            "domain": "user",
+            "guard": "{{ addon_guard }}",
+            "url_prefix": "{{ addon_area }}",
+            "middleware": [
+                "web"
+            ],
+            "routes": "{{ addon_area_studly }}/Routes/{{ addon_area }}.php",
+            "namespace_dir": "{{ addon_area_studly }}",
+            "login_route": "{{ addon_area }}.addon.{{ addon }}.login",
+            "enabled_env": "{{ addon_env_prefix }}"
+        }
+    }
+}

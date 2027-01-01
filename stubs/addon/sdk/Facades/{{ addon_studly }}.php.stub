@@ -1,0 +1,22 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Facades;
+
+use Illuminate\Support\Facades\Facade;
+
+/**
+ * {{ addon_title }} —— 门面。
+ * 场景：调用方 `use Addons\{{ addon_studly }}\Facades\{{ addon_studly }};` 之后 `{{ addon_studly }}::handle([...])` 直接调用。
+ *
+ * @method static bool available()
+ * @method static array handle(array $payload)
+ *
+ * @see \Addons\{{ addon_studly }}\Common\Contracts\{{ addon_studly }}Contract
+ */
+class {{ addon_studly }} extends Facade
+{
+    protected static function getFacadeAccessor(): string
+    {
+        return \Addons\{{ addon_studly }}\Common\Contracts\{{ addon_studly }}Contract::class;
+    }
+}

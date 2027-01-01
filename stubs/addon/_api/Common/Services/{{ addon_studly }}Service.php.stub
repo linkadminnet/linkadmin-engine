@@ -1,0 +1,26 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Services;
+
+use Addons\{{ addon_studly }}\Common\Contracts\{{ addon_studly }}Contract;
+
+/**
+ * {{ addon_title }} —— 契约实现。
+ * 场景：对外接口背后的业务逻辑放这里 —— controller 只做参数与响应，别的插件也可以直接调这个契约拿数据。
+ */
+class {{ addon_studly }}Service implements {{ addon_studly }}Contract
+{
+    /**
+     * 返回可对外提供的数据。
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function listItems(int $limit = 50): array
+    {
+        return \Addons\{{ addon_studly }}\Common\Models\{{ addon_studly }}::query()
+            ->orderByDesc('id')
+            ->limit($limit)
+            ->get(['id', 'title', 'status', 'created_at'])
+            ->toArray();
+    }
+}

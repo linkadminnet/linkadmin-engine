@@ -1,0 +1,17 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Contracts;
+
+/**
+ * {{ addon_title }} —— 对外能力契约。
+ * 场景：别的插件要调用本插件的能力时，**依赖这个接口**，不要依赖具体实现类。
+ */
+interface {{ addon_studly }}Contract
+{
+    /**
+     * 返回可对外提供的数据。
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function listItems(int $limit = 50): array;
+}

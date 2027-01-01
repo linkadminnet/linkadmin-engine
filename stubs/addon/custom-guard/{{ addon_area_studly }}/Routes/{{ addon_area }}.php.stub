@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 「{{ addon_area }}」端路由。
+ * ⚠️ 引擎已经包好外层 group（prefix / name / middleware）→ 这里只写路径与 action，不要再包 group；引擎给本端的路由名前缀 = `{{ addon_area }}.addon.{{ addon }}.` → **路由名 = 规则名**。
+ */
+
+use Addons\{{ addon_studly }}\{{ addon_area_studly }}\Controllers\{{ addon_area_studly }}Controller;
+use Addons\{{ addon_studly }}\{{ addon_area_studly }}\Controllers\{{ addon_area_studly }}LoginController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/login', [{{ addon_area_studly }}LoginController::class, 'show'])->name('login');
+Route::post('/login', [{{ addon_area_studly }}LoginController::class, 'login'])->name('login.attempt');
+Route::post('/logout', [{{ addon_area_studly }}LoginController::class, 'logout'])->name('logout');
+
+// ⚠️ 中间件用**本插件自己的** `{{ addon }}.{{ addon_area }}-auth` —— 框架三端的闸认的是它们各自的规则命名空间，本端的规则首段是 `{{ addon_area }}` → 用框架的闸会被身份闸拦死。
+Route::middleware('{{ addon }}.{{ addon_area }}-auth:{{ addon_area }}.addon.{{ addon }}.dashboard')->group(function (): void {
+    Route::get('/', [{{ addon_area_studly }}Controller::class, 'dashboard'])->name('dashboard');
+});

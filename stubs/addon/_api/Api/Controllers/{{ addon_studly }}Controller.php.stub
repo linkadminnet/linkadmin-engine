@@ -1,0 +1,22 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Api\Controllers;
+
+use Addons\{{ addon_studly }}\Common\Contracts\{{ addon_studly }}Contract;
+use App\Api\Support\ApiController;
+
+/**
+ * {{ addon_title }} —— 对外接口。
+ * 场景：给外部程序调用的接口 —— 走 token 鉴权，返回 JSON；对外能力尽量以**契约**暴露，别把数据模型直接甩出去。
+ */
+class {{ addon_studly }}Controller extends ApiController
+{
+    /** 列表接口。 */
+    public function index()
+    {
+        // ⚠️ 走**契约**而不是直接摸模型 —— 实现绑在插件的服务提供者里，别的插件顶掉实现这里也跟着变（消费方零改动）。
+        $items = app({{ addon_studly }}Contract::class)->listItems(50);
+
+        return $this->success(['items' => $items]);
+    }
+}

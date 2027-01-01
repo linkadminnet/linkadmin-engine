@@ -1,0 +1,55 @@
+{{--
+    {{ addon_title }} —— 列表页。
+    视图只负责结构，列 / 路由 / 行为在插件自己的 admin JS 里。
+--}}
+
+@extends('admin::layouts.embed', ['title' => '{{ addon_title }}'])
+
+@section('content')
+    <div class="la-panel">
+        <div class="la-panel-heading">
+            <div class="la-panel-lead">
+                <p class="la-panel-title">{{ addon_title }}</p>
+                <p class="la-panel-desc">列表 / 新增 / 编辑 / 删除</p>
+            </div>
+        </div>
+
+        <div class="la-panel-body">
+            <div class="la-search-mount flex flex-wrap items-center gap-x-3 gap-y-2 py-3 border-b border-line"></div>
+
+            <div class="flex flex-wrap items-center gap-2 py-2 border-b border-line">
+                <button
+                    type="button"
+                    data-crud-action="refresh"
+                    data-crud-refresh-icon="la-table-refresh-icon"
+                    class="la-btn-default h-9 px-2 text-sm"
+                >
+                    <svg id="la-table-refresh-icon" class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                </button>
+                <button
+                    type="button"
+                    data-crud-action="add"
+                    data-crud-url="{{ route('admin.addon.{{ addon }}.{{ addon }}.create') }}"
+                    class="la-btn-primary h-9 px-2 text-sm"
+                >
+                    <i class="ti ti-plus mr-1"></i>
+                    新增
+                </button>
+                <button
+                    type="button"
+                    data-crud-action="bulk-delete"
+                    data-crud-url="{{ route('admin.addon.{{ addon }}.{{ addon }}.delete') }}"
+                    data-crud-confirm="确定批量删除所选记录？此操作不可撤销。"
+                    class="la-btn-danger h-9 px-2 text-sm"
+                    disabled
+                >
+                    批量删除<span id="la-table-bulk-count"></span>
+                </button>
+            </div>
+
+            <div id="la-table"></div>
+        </div>
+    </div>
+
+    @adminModule('{{ addon }}', 'index')
+@endsection

@@ -1,0 +1,26 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath, URL } from 'node:url'
+
+/**
+ * admin SPA 构建配置 —— 独立 npm 包，自包含。
+ * 产物：dist/index.html + dist/assets/…（发布到 addons/{{ addon }}/public/admin/app/，dev 链路下访问 /addons/{{ addon }}/admin/app/index.html）
+ */
+export default defineConfig({
+  // Vite 把 base + assets/<chunk>.js 注入 index.html —— 必须与发布后的实际路径一致。
+  base: '/addons/{{ addon }}/admin/app/',
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    sourcemap: false,
+    rollupOptions: {
+      input: fileURLToPath(new URL('./index.html', import.meta.url)),
+    },
+  },
+})

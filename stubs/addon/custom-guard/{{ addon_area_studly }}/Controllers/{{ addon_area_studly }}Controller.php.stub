@@ -1,0 +1,24 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\{{ addon_area_studly }}\Controllers;
+
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_area_studly }}User;
+use App\Web\Support\WebController;
+
+/**
+ * {{ addon_title }} —— 「{{ addon_area }}」端的页面。
+ * 场景：独立身份域的用户登录后进入的页面区。
+ */
+class {{ addon_area_studly }}Controller extends WebController
+{
+    /** 首页。 */
+    public function dashboard()
+    {
+        return $this->view->make('addons-{{ addon }}::{{ addon_area }}.dashboard', [
+            'title' => '{{ addon_title }}',
+            'pageTitle' => '{{ addon_title }}',
+            'site' => config('app.name'),
+            'active' => '{{ addon_area }}',
+        ]);
+    }
+}

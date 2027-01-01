@@ -1,0 +1,74 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Admin\Forms;
+
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_studly }};
+use App\Admin\Support\Crud\FormAction;
+use App\Admin\Support\Crud\HasFieldConstraints;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+/**
+ * {{ addon_title }} —— 请求校验。
+ * 四个场景分支：Index（列表筛选）/ Create（新增）/ Update（编辑）/ Delete（删除）。
+ */
+class {{ addon_studly }}Form extends FormRequest
+{
+    use HasFieldConstraints;
+
+    protected ?string $forcedScenario = null;
+
+    public function setScenario(FormAction $scenario): static
+    {
+        $this->forcedScenario = $scenario->value;
+
+        return $this;
+    }
+
+    public function scenario(): string
+    {
+        if ($this->forcedScenario !== null) {
+            return $this->forcedScenario;
+        }
+
+        return $this->route('id') ? FormAction::Update->value : FormAction::Create->value;
+    }
+
+    public function isCreate(): bool
+    {
+        return $this->scenario() === FormAction::Create->value;
+    }
+
+    public function rules(): array
+    {
+        if ($this->scenario() === FormAction::Index->value) {
+            return [
+                'search' => 'nullable|string|max:100',
+                'status' => 'nullable|string',
+                'page' => 'sometimes|integer|min:1',
+            ];
+        }
+
+        if ($this->scenario() === FormAction::Delete->value) {
+            return ['id' => 'required|integer|min:1'];
+        }
+
+        $required = $this->isCreate() ? 'required' : 'sometimes';
+
+        return [
+            'title' => [$required, 'string', 'max:200'],
+            // ⚠️ **枚举要约束住** —— 服务端不校验的话，绕过表单 POST 一个不存在的 status 也会被存进去。
+            'status' => [$required, 'string', Rule::in(array_keys({{ addon_studly }}::statusList()))],
+            'sort' => 'nullable|integer|min:0',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => '请填写标题',
+            'title.max' => '标题最长 200 字',
+            'status.required' => '请选择状态',
+        ];
+    }
+}

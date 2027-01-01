@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 后台路由。
+ * ⚠️ 引擎已经包好外层 group（middleware = web + admin.auth，prefix = admin/addon/{{ addon }}，name = admin.addon.{{ addon }}.）→ 这里只写路径与 action，不要再包 group。
+ */
+
+use Addons\{{ addon_studly }}\Admin\Controllers\{{ addon_studly }}Controller;
+use Illuminate\Support\Facades\Route;
+
+// build_crud_route() 是全局函数（composer autoload.files 注册）→ 直接用，不用 require。
+// 它在当前 group 内追加 prefix + name，生成 index / create / update / delete / sort / bulk 六条路由，路由名形如 admin.addon.{{ addon }}.{{ addon }}.index —— 与 rbac.php 里的规则名逐字一致。
+build_crud_route('{{ addon }}', {{ addon_studly }}Controller::class);

@@ -1,0 +1,24 @@
+{{--
+    {{ addon_title }} —— 前台列表页。
+--}}
+
+@extends('web::layouts.app', [
+    'title' => '{{ addon_title }}',
+    'pageTitle' => '{{ addon_title }}',
+    'site' => config('app.name'),
+    'active' => '{{ addon }}',
+])
+
+@section('content')
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-3xl font-bold text-slate-900 mb-6">{{ addon_title }}</h1>
+
+        @forelse ($items as $item)
+            <div class="py-3 border-b border-line">
+                <p class="font-medium text-fg">{{ $item->title }}</p>
+            </div>
+        @empty
+            <p class="text-muted">暂无数据</p>
+        @endforelse
+    </div>
+@endsection

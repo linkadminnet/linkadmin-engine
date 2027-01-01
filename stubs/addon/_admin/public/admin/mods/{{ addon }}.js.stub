@@ -1,0 +1,91 @@
+/*!
+ * {{ addon_title }} —— 后台列表页 JS。
+ * publish: php artisan addon:link {{ addon }} · view: @adminModule('{{ addon }}', 'index')
+ */
+
+const esc = (s) => window.Admin?.util?.escapeHtml?.(String(s ?? "")) ?? String(s ?? "");
+
+const STATUS_LABEL = { draft: "草稿", published: "已发布" };
+
+export default {
+    index() {
+        const F = window.Admin.formatter;
+
+        window.Admin.crudTable.api.init({
+            table: "#la-table",
+            index_url: "/admin/addon/{{ addon }}/{{ addon }}?format=json",
+            add_url: "/admin/addon/{{ addon }}/{{ addon }}/create",
+            edit_url: "/admin/addon/{{ addon }}/{{ addon }}/update?id={id}",
+            del_url: "/admin/addon/{{ addon }}/{{ addon }}/delete",
+            columns: [
+                {
+                    title: "ID",
+                    field: "id",
+                    width: 60,
+                    minWidth: 60,
+                    hozAlign: "right",
+                    cssClass: "text-faint",
+                    operate: false,
+                },
+                {
+                    title: "标题",
+                    field: "title",
+                    minWidth: 200,
+                    widthGrow: 3,
+                    search: "like",
+                    formatter: (cell) => `<span class="font-medium text-fg">${esc(cell.getValue())}</span>`,
+                },
+                {
+                    title: "状态",
+                    field: "status",
+                    width: 90,
+                    minWidth: 80,
+                    hozAlign: "center",
+                    operate: false,
+                    formatter: (cell) => {
+                        const v = cell.getValue();
+                        return `<span class="px-2 py-0.5 rounded text-xs bg-surface-2 text-muted">${esc(STATUS_LABEL[v] ?? v)}</span>`;
+                    },
+                },
+                {
+                    title: "排序",
+                    field: "sort",
+                    width: 80,
+                    minWidth: 70,
+                    hozAlign: "right",
+                    operate: false,
+                },
+                {
+                    title: "创建时间",
+                    field: "created_at",
+                    width: 180,
+                    minWidth: 170,
+                    operate: false,
+                    formatter: F.datetime("created_at"),
+                },
+                {
+                    title: "操作",
+                    width: 160,
+                    minWidth: 140,
+                    headerSort: false,
+                    hozAlign: "right",
+                    frozen: true,
+                    buttons: [
+                        { name: "edit", title: "编辑", icon: "ti ti-pencil", variant: "primary" },
+                        {
+                            name: "del",
+                            title: "删除",
+                            icon: "ti ti-trash",
+                            variant: "danger",
+                            confirm: "确定删除该记录？此操作不可撤销。",
+                        },
+                    ],
+                },
+            ],
+        });
+    },
+
+    create() {},
+    update() {},
+    destroy() {},
+};

@@ -1,0 +1,16 @@
+<template>
+  <view class="p-4">
+    <text class="text-base font-semibold">{{ addon_title }}</text>
+    <view class="mt-2 text-sm text-gray-500">小程序端</view>
+  </view>
+</template>
+
+<script>
+/** {{ addon_title }} —— 小程序首页。 */
+export default {
+  data() {
+    return {}
+  },
+  methods: {},
+}
+</script>

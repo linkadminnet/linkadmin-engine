@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 插件入口脚本。
+ * ⚠️ **引擎在 boot 末尾 `require_once` 本文件**（addon.json 里显式写 `"entry": "plugin.php"` 才会被载入）· 场景：编辑器能力 —— 把上传响应形状与服务端配置注册进框架的编辑器形状注册表。
+ */
+
+use App\Common\Models\Attachment;
+use App\Common\Services\Editor\EditorShapeRegistry;
+
+// ⚠️ **注册动作放这里**，不放 ServiceProvider —— 能力注册要在框架的编辑器注册表就绪之后跑。
+app(EditorShapeRegistry::class)->register('{{ addon }}', [
+    // 第三方资源由 addon.json 的 `assets` 段声明（css_files / js_libs / js_files / lang_files）
+    'fields' => ['file'],
+
+    // 编辑器初始化时会拉服务端配置 —— 拿不到就不会触发初始化，工具栏的「上传图片」等按钮会一起废掉。
+    'config' => fn () => [
+        'imageUrlPrefix' => '',
+        'fileUrlPrefix' => '',
+        'imageFieldName' => 'file',
+        'fileFieldName' => 'file',
+    ],
+
+    'success' => fn (Attachment $att) => [
+        'url' => $att->url(),
+        'title' => $att->original_name ?? basename($att->path),
+        'type' => '',
+        'size' => '',
+        'error' => '',
+    ],
+
+    'fail' => fn (string $msg) => [
+        'url' => '', 'title' => '', 'type' => '', 'size' => '', 'error' => $msg,
+    ],
+]);

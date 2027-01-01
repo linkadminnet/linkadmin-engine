@@ -1,0 +1,27 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Services;
+
+use App\Common\Contracts\CloudStorageLayout;
+
+/**
+ * {{ addon_title }} —— 存储布局。
+ * 场景：存储盘能力 —— 决定「对象键怎么拼」与「公网基址是什么」；⚠️ 框架不认识厂商语义，规则由本插件自己解释。
+ */
+class {{ addon_studly }}Layout implements CloudStorageLayout
+{
+    /** 相对路径 → 对象键。 */
+    public function objectKey(string $relativePath, bool $private): string
+    {
+        $prefix = $private ? 'private' : 'public';
+
+        return $prefix.'/'.ltrim($relativePath, '/');
+    }
+
+    /** 公网基址。 */
+    public function baseUrl(): string
+    {
+        // ⚠️ 真实地址规则在 addon.json 的 `storage_disk.template` 里（框架按 `base_keys` 取值后套模板）。
+        return (string) (addon_config('{{ addon }}', 'base_url') ?? '');
+    }
+}

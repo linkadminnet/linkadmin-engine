@@ -1,0 +1,31 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Providers;
+
+use Addons\{{ addon_studly }}\Common\Contracts\{{ addon_studly }}Contract;
+use Addons\{{ addon_studly }}\Common\Services\{{ addon_studly }}Service;
+use Illuminate\Support\ServiceProvider;
+use LinkAdmin\AddonEngine\Service\AddonService;
+
+/**
+ * {{ addon_title }} —— 插件服务提供者。
+ * 场景：只提供能力、不直接面对终端用户的插件 —— 别的插件通过**契约**调它。
+ */
+class {{ addon_studly }}ServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        // ⚠️ **契约实现走服务注册表**（`AddonService::define`）而不是直接 `singleton` —— 别的插件能用 `Service::provide()` 顶掉这个实现，**消费方零改动**。
+        $addonService = $this->app->make(AddonService::class);
+        $addonService->define(
+            {{ addon_studly }}Contract::class,
+            {{ addon_studly }}Service::class,
+            '{{ addon_title }}'
+        );
+    }
+
+    public function boot(): void
+    {
+        //
+    }
+}

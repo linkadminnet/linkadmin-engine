@@ -1,0 +1,33 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Common\Services;
+
+use Addons\{{ addon_studly }}\Common\Contracts\{{ addon_studly }}Contract;
+
+/**
+ * {{ addon_title }} —— 能力实现。
+ * 场景：本插件把能力实现出来，通过契约暴露给调用方。
+ */
+class {{ addon_studly }}Service implements {{ addon_studly }}Contract
+{
+    /** 能力是否可用 —— 读插件自己的配置（`config.php` 是种子源，真源是 `sys_addon_config`）。 */
+    public function available(): bool
+    {
+        return (bool) addon_config('{{ addon }}', 'enabled');
+    }
+
+    /**
+     * 执行业务动作。
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function handle(array $payload): array
+    {
+        return [
+            'ok' => true,
+            'addon' => '{{ addon }}',
+            'payload' => $payload,
+        ];
+    }
+}

@@ -1,0 +1,11 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 对外接口路由。
+ * ⚠️ 引擎已经包好外层 group（middleware = api，prefix = api/addon/{{ addon }}，name = api.addon.{{ addon }}.）→ 这里只写路径与 action，不要再包 group；api 组**没有 session / csrf** —— 需要浏览器登录态的端点请挂 web 组并在 controller 内自行判登录。
+ */
+
+use Addons\{{ addon_studly }}\Api\Controllers\{{ addon_studly }}Controller;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [{{ addon_studly }}Controller::class, 'index'])->name('index');

@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * {{ addon_title }} —— 插件配置字段清单。
+ * ⚠️ 本文件是**种子源**（安装 / 升级时 upsert 进 `sys_addon_config`），运行期的真源是那张表 —— 读取用 `addon_config('{{ addon }}', '字段名')`。
+ */
+
+return [
+    'fields' => [
+        // ['name' => '示例', 'title' => '标题', 'type' => 'string'（string / number / switch / text / textarea / select / json / radio / password）, 'value' => '',
+        //  'content' => []（select 专用：值 => 标题）, 'visible' => ''（条件显示：字段=值 / 字段>=23 / a=1&&b=2）, 'tip' => '']
+    ],
+];

@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * `{{ addon_table }}` 表结构初始化（{{ addon_title }}）。
+ * ⚠️ **文件名必须全仓唯一**（台账按文件名记账，同名只有一个会真正执行）· **时间列统一 datetime**（不用 timestamp，长度列除外）。
+ */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        // ⚠️ **已有同名表就不重复建** —— 台账被清空而表还在时迁移会重跑本文件，没有守卫就撞「表已存在」→ 整条迁移链断在这里。
+        if (Schema::hasTable('{{ addon_table }}')) {
+            return;
+        }
+
+        Schema::create('{{ addon_table }}', function (Blueprint $t) {
+            $t->unsignedBigInteger('id', true)->primary()->comment('ID');
+            $t->string('title', 200)->comment('标题');
+            $t->string('status', 16)->default('draft')->comment('状态：draft 草稿 / published 已发布');
+            $t->unsignedInteger('sort')->default(0)->comment('排序（小的在前）');
+            $t->unsignedBigInteger('created_by')->nullable()->comment('创建人ID');
+            $t->dateTime('created_at')->nullable()->comment('创建时间');
+            $t->unsignedBigInteger('updated_by')->nullable()->comment('更新人ID');
+            $t->dateTime('updated_at')->nullable()->comment('更新时间');
+            $t->index('status', 'idx_status')->comment('状态');
+            $t->charset('utf8mb4');
+            $t->collation('utf8mb4_unicode_ci');
+            $t->comment('{{ addon_title }}');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('{{ addon_table }}');
+    }
+};

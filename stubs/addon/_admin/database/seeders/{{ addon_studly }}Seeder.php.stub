@@ -1,0 +1,30 @@
+<?php
+
+namespace Addons\{{ addon_studly }}\Database\Seeders;
+
+use Addons\{{ addon_studly }}\Common\Models\{{ addon_studly }};
+use Illuminate\Database\Seeder;
+use LinkAdmin\AddonEngine\Engine\DemoSeeder;
+
+/**
+ * {{ addon_title }} —— 演示数据（几条示例记录）。
+ * ⚠️ **演示种子默认不灌**（只有装插件时带 `--with-demo-data` 才导入，此时提示「含 N 条演示数据（未导入）」）· **幂等**（按标题判重，重复导入不多出重复行）。
+ */
+class {{ addon_studly }}Seeder extends Seeder implements DemoSeeder
+{
+    public function run(): void
+    {
+        $rows = [
+            ['title' => '示例记录一', 'status' => 'published', 'sort' => 10],
+            ['title' => '示例记录二', 'status' => 'draft', 'sort' => 20],
+            ['title' => '示例记录三', 'status' => 'published', 'sort' => 30],
+        ];
+
+        foreach ($rows as $row) {
+            {{ addon_studly }}::query()->firstOrCreate(
+                ['title' => $row['title']],
+                ['status' => $row['status'], 'sort' => $row['sort']]
+            );
+        }
+    }
+}
